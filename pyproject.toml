@@ -7,6 +7,11 @@ requires-python = ">=3.15"
 dependencies = [
     "apify >= 4.3.0, < 5.0.0",
     "crawlee[beautifulsoup] >= 1.11.0, < 2.0.0",
+    # Page functions can import any installed module, and `requests` is a common one.
+    "requests >= 2.32.0, < 3.0.0",
+    # soupsieve 3+ rejects complex selectors inside `:has()` and does not match inside `<template>`,
+    # which would change the results of selectors in existing page functions.
+    "soupsieve >= 2.8.0, < 3.0.0",
 ]
 
 [dependency-groups]
