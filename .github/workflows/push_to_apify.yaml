@@ -6,6 +6,7 @@ on:
 jobs:
   push_to_apify:
     runs-on: ubuntu-latest
+    environment: apify
 
     steps:
       - name: Checkout sources
