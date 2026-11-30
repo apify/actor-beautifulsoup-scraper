@@ -3,10 +3,10 @@ name = "beautifulsoup-scraper"
 version = "0.0.0" # not used by Apify
 description = "" # not used by Apify
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
-    "apify >= 4.0.0, < 5.0.0",
-    "crawlee[beautifulsoup]",
+    "apify >= 4.3.0, < 5.0.0",
+    "crawlee[beautifulsoup] >= 1.11.0, < 2.0.0",
 ]
 
 [dependency-groups]
@@ -27,6 +27,7 @@ include = ["actor_beautifulsoup_scraper/**/*.py"]
 select = ["ALL"]
 ignore = [
     "COM812", # This rule may cause conflicts when used with the formatter
+    "CPY001", # Missing copyright notice at top of file
     "D100",   # Missing docstring in public module
     "D104",   # Missing docstring in public package
     "D107",   # Missing docstring in `__init__`
@@ -52,15 +53,13 @@ docstring-quotes = "double"
 inline-quotes = "single"
 
 [tool.ty.environment]
-python-version = "3.14"
+python-version = "3.15"
 
 [tool.ty.src]
 include = ["actor_beautifulsoup_scraper"]
 
-# Run as `python -m actor_beautifulsoup_scraper` from the repo root; ty doesn't fully
-# resolve this run-as-package pattern yet, so we ignore unresolved-import errors.
 [tool.ty.rules]
-unresolved-import = "ignore"
+unused-ignore-comment = "error"
 
 [tool.poe.tasks]
 install-dev = "uv sync --all-extras"
