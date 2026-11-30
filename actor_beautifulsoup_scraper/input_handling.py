@@ -28,7 +28,7 @@ async def _fail(message: str) -> NoReturn:
 
 
 class ActorInputData(BaseModel):
-    """Processed and cleaned inputs for the actor."""
+    """Processed and cleaned inputs for the Actor."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 

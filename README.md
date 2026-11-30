@@ -26,7 +26,7 @@ def page_function(context: BeautifulSoupCrawlingContext) -> Any:
     }
 ```
 
-The code runs on Python 3.14 and may only import modules already installed in the Actor.
+The code runs on Python 3.15 and may only import modules already installed in the Actor. To send extra HTTP requests, use `await context.send_request(url)`, which uses the crawler's HTTP client and proxy.
 
 ## Proxy configuration
 

@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
-FROM apify/actor-python:3.14
+FROM apify/actor-python:3.15
 
-# Bring in the uv binary from its official image (pinned to the 0.11.x line), instead of pip-installing it.
-COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
+# Bring in the uv binary from its official image (pinned to the 0.13.x line), instead of pip-installing it.
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /uvx /bin/
 
 # uv configuration for reproducible, fast container builds:
 #  - compile bytecode so the Actor starts a touch faster,
